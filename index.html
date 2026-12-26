@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mouvements de foule</title>
+<meta name="claude:search" content="Simulateur interactif de mouvements de foule vu du dessus. On choisit un exemple (évacuation d'un stade, quai de métro, arrêt de bus, rue piétonne, portillons, passage piéton, concert), on dessine murs, blocs et poteaux, on place les départs et arrivées de plusieurs foules, puis on observe densité, traces et temps d'évacuation. Plan blanc sur fond bleu de panneau piéton. Aussi appelé crowd simulator ou simulation de piétons.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulez des mouvements de foule : dessinez un lieu, placez des obstacles et des foules, observez les bouchons.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4fa8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='11' r='4'/%3E%3Ccircle cx='21' cy='9' r='4'/%3E%3Ccircle cx='15' cy='21' r='4'/%3E%3C/g%3E%3Ccircle cx='24' cy='20' r='4' fill='%23ff6a47'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Mouvements de foule</h1>
+  <nav id="scenarios" aria-label="Exemples"></nav>
+</header>
+
+<main>
+  <section id="scene" aria-label="Simulation">
+    <div id="outils" role="toolbar" aria-label="Outils de dessin"></div>
+
+    <div id="cadre">
+      <canvas id="plan" tabindex="0" aria-label="Plan de la simulation, vu du dessus"></canvas>
+      <div id="selection" hidden></div>
+    </div>
+
+    <div id="pied">
+      <p id="note" role="status"></p>
+      <div id="legende" hidden><span>0</span><i></i><span>6 pers./m²</span></div>
+      <div id="zoom">
+        <button id="zoom-moins" aria-label="Réduire">−</button>
+        <button id="zoom-plus" aria-label="Agrandir">+</button>
+        <button id="zoom-ajuster" aria-label="Voir tout le plan" title="Voir tout le plan"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+    </div>
+
+    <div id="lecture">
+      <button id="jouer" class="fort"></button>
+      <button id="recommencer"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10A7.5 7.5 0 1 1 5 14"/></svg>Recommencer</button>
+      <div class="segments" id="vitesse" role="radiogroup" aria-label="Vitesse de lecture"></div>
+      <div class="segments" id="vue" role="radiogroup" aria-label="Affichage"></div>
+    </div>
+  </section>
+
+  <aside aria-label="Mesures et réglages">
+    <dl id="mesures">
+      <div><dt>Temps</dt><dd id="m-temps">0:00</dd></div>
+      <div><dt>En chemin</dt><dd id="m-presents">0</dd></div>
+      <div><dt>Arrivés</dt><dd id="m-arrives">0</dd></div>
+      <div><dt>Arrivées par minute</dt><dd id="m-debit">0</dd></div>
+      <div class="large"><dt>Endroit le plus serré</dt><dd><span id="m-densite">0</span> <small>pers./m²</small> <b id="m-etat"></b></dd></div>
+    </dl>
+
+    <figure id="courbe">
+      <figcaption>Arrivés au fil du temps</figcaption>
+      <svg id="graphe" role="img"></svg>
+      <p id="cles"><span class="cle"><i></i>Cette fois</span><span class="cle avant" id="cle-avant" hidden><i></i>Essai précédent</span></p>
+    </figure>
+
+    <section>
+      <h2>Foules</h2>
+      <div id="foules"></div>
+      <button id="ajouter-foule">Ajouter une foule</button>
+    </section>
+
+    <section>
+      <h2>Comportement et plan</h2>
+      <div id="reglages"></div>
+      <div class="rangee">
+        <button id="annuler">Annuler</button>
+        <button id="retablir-action">Refaire</button>
+        <button id="retablir">Exemple d’origine</button>
+        <button id="ouvrir-fichier">Copier ou charger un plan</button>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="dialogue" aria-labelledby="dialogue-titre">
+  <h2 id="dialogue-titre">Copier ou charger un plan</h2>
+  <p>Ce texte décrit tout le plan. Copiez-le pour le garder ou l’envoyer, ou collez-en un autre à la place.</p>
+  <textarea id="plan-json" spellcheck="false" aria-label="Plan au format JSON"></textarea>
+  <p id="dialogue-message" role="status"></p>
+  <div class="rangee">
+    <button id="copier" class="fort">Copier</button>
+    <button id="charger">Charger ce plan</button>
+    <button id="fermer">Fermer</button>
+  </div>
+</dialog>
+
+<script src="js/simulation.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
